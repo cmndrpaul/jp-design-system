@@ -1,0 +1,112 @@
+/* JPDS v1.0 token contract
+ *
+ * Define the roles below in the project stylesheet during design planning.
+ * Declare shared values on the theme root and map colors in every supported
+ * theme. Before shipping, verify each consumed role resolves to a value
+ * valid for the CSS property that uses it. See DESIGN_SYSTEM.md.
+ *
+ * Color roles (CSS <color>, see colors.md)
+ *   --jpds-color-background
+ *   --jpds-color-surface
+ *   --jpds-color-surface-elevated
+ *   --jpds-color-text
+ *   --jpds-color-text-secondary
+ *   --jpds-color-text-muted
+ *   --jpds-color-border
+ *   --jpds-color-control-border
+ *   --jpds-color-primary
+ *   --jpds-color-primary-hover
+ *   --jpds-color-primary-active
+ *   --jpds-color-on-primary
+ *   --jpds-color-secondary
+ *   --jpds-color-secondary-hover
+ *   --jpds-color-secondary-active
+ *   --jpds-color-on-secondary
+ *   --jpds-color-accent
+ *   --jpds-color-accent-hover
+ *   --jpds-color-accent-active
+ *   --jpds-color-on-accent
+ *   --jpds-color-focus
+ *   --jpds-color-selected-surface
+ *   --jpds-color-selected-text
+ *   --jpds-color-disabled-surface
+ *   --jpds-color-disabled-text
+ *   --jpds-color-success
+ *   --jpds-color-success-surface
+ *   --jpds-color-success-text
+ *   --jpds-color-warning
+ *   --jpds-color-warning-surface
+ *   --jpds-color-warning-text
+ *   --jpds-color-error
+ *   --jpds-color-error-surface
+ *   --jpds-color-error-text
+ *   --jpds-color-info
+ *   --jpds-color-info-surface
+ *   --jpds-color-info-text
+ *   --jpds-color-destructive
+ *   --jpds-color-destructive-hover
+ *   --jpds-color-destructive-active
+ *   --jpds-color-on-destructive
+ *
+ * Typography roles (see typography.md)
+ *   --jpds-font-body
+ *   --jpds-font-heading
+ *   --jpds-font-display
+ *   --jpds-font-mono
+ *   --jpds-font-size-page
+ *   --jpds-font-size-section
+ *   --jpds-font-size-component
+ *   --jpds-font-size-body
+ *   --jpds-font-size-label
+ *   --jpds-font-size-supporting
+ *   --jpds-font-size-caption
+ *   --jpds-font-weight-regular
+ *   --jpds-font-weight-medium
+ *   --jpds-font-weight-semibold
+ *   --jpds-line-height-heading
+ *   --jpds-line-height-body
+ *   --jpds-line-height-supporting
+ *   --jpds-tracking-body
+ *   --jpds-tracking-heading
+ *   --jpds-numeric-variant
+ *
+ * Layout and component roles (lengths except for the shadow)
+ *   --jpds-space-step-1 through --jpds-space-step-10 (ordered scale)
+ *   --jpds-page-gutter
+ *   --jpds-border-width
+ *   --jpds-radius-small
+ *   --jpds-radius-medium
+ *   --jpds-control-radius
+ *   --jpds-control-size-compact
+ *   --jpds-control-size
+ *   --jpds-target-size-touch
+ *   --jpds-icon-size-small
+ *   --jpds-icon-size
+ *   --jpds-focus-width
+ *   --jpds-focus-offset
+ *   --jpds-shadow-raised accepts a box-shadow value such as none.
+ */
+
+:where([data-jpds-theme="light"]) {
+  color-scheme: light;
+}
+
+:where([data-jpds-theme="dark"]) {
+  color-scheme: dark;
+}
+
+:where([data-jpds-theme="light"], [data-jpds-theme="dark"]) {
+  /* Set the project inputs on the same theme root to tune these defaults. */
+  --jpds-motion-fast: var(--jpds-project-motion-fast, 150ms);
+  --jpds-motion-standard: var(--jpds-project-motion-standard, 200ms);
+  --jpds-motion-slow: var(--jpds-project-motion-slow, 250ms);
+  --jpds-motion-easing: var(--jpds-project-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-jpds-theme="light"], [data-jpds-theme="dark"]) {
+    --jpds-motion-fast: 0ms;
+    --jpds-motion-standard: 0ms;
+    --jpds-motion-slow: 0ms;
+  }
+}
